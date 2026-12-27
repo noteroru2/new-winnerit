@@ -3,6 +3,7 @@
 	"name": "new-winnerit",
 	"main": "./worker/index.js",
 	"compatibility_date": "2024-11-01",
+  "previews": {"vars":{"RC83_STATIC_PREVIEW":"1"}},
   "assets": {
 		"directory": "./dist",
 		"binding": "ASSETS",

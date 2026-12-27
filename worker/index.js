@@ -113,6 +113,14 @@ async function handleEvent(request,env) {
 export default {
   async fetch(request,env) {
     const incoming = new URL(request.url);
+    if(env.RC83_STATIC_PREVIEW==='1' && incoming.hostname.endsWith('-new-winnerit.noteroru2.workers.dev')){
+      const headers=new Headers({'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store'});
+      if(!['GET','HEAD'].includes(request.method)||incoming.pathname.startsWith('/api/'))return new Response(null,{status:404,headers});
+      const asset=await env.ASSETS.fetch(request);
+      const out=new Headers(asset.headers);
+      headers.forEach((v,k)=>out.set(k,v));
+      return new Response(asset.body,{status:asset.status,headers:out});
+    }
     const target = new URL(incoming);
     target.protocol = 'https:';
     target.hostname = CANONICAL_HOST;
