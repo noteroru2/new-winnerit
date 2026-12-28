@@ -60,6 +60,34 @@ p{margin:.6em 0 1em}small{color:#536370}article p:first-of-type{padding-bottom:2
 <p>อ่านต่อ • <a href="/contact/">ช่องทางส่งข้อมูลให้ Winner IT</a></p>
 </section>
 </div>
+<p><a id="guide-line95" href="https://line.me/R/ti/p/@webuy" rel="noopener noreferrer" style="display:inline-block;padding:12px 18px;background:#086447;color:white;border-radius:10px;font-weight:700">สอบถามการขาย iPad หลายชุด ทาง LINE</a></p>
+<script is:inline>
+(() => {
+  const button = document.getElementById('guide-line95');
+  if (!button || button.dataset.ready || location.origin !== 'https://winnerit.in.th' ||
+      location.pathname !== '/guides/ipad-keyboard-bundle/' || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  button.dataset.ready = '1';
+  const send = event => {
+    fetch('https://amphon-rc53-production.amphon-ai-ops-sandbox.workers.dev/v1/guide95/winner', {
+      method: 'POST', credentials: 'omit', keepalive: true, redirect: 'error',
+      referrerPolicy: 'no-referrer', body: event + (matchMedia('(max-width: 767px)').matches ? ':small' : ':large')
+    }).catch(() => {});
+  };
+  let seen = false, clicked = false;
+  const view = () => {
+    if (!seen && document.visibilityState === 'visible') {
+      seen = true;
+      document.removeEventListener('visibilitychange', view);
+      send('view');
+    }
+  };
+  document.addEventListener('visibilitychange', view);
+  view();
+  button.addEventListener('click', e => {
+    if (e.isTrusted && !clicked) { clicked = true; view(); send('line'); }
+  });
+})();
+</script>
 </article></main>
 <footer><a href="/">← กลับหน้าแรก winnerit.in.th</a></footer>
 </body>
