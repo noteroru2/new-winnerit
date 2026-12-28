@@ -88,6 +88,30 @@ p{margin:.6em 0 1em}small{color:#536370}article p:first-of-type{padding-bottom:2
   });
 })();
 </script>
+<div id="origin102" hidden style="margin:12px 0;padding:12px;background:#eef8f6;color:#123b36;border-radius:10px">
+<small>LINE จะเปิดพร้อมรหัสเว็บไซต์สำหรับอ้างอิง คุณแก้ไขหรือลบรหัสก่อนส่งได้</small>
+<p><a id="plain102" rel="noopener noreferrer" style="color:#075752" href="https://line.me/R/ti/p/@webuy">เปิด LINE แบบไม่มีรหัส</a></p>
+</div>
+<script is:inline>
+(() => {
+  const link = document.getElementById('guide-line95');
+  const plain = document.getElementById('plain102');
+  if (!link || !plain || !link.dataset.ready || !window.crypto?.getRandomValues) return;
+  const original = plain.href;
+  const reset = () => { link.href = original; };
+  document.getElementById('origin102').hidden = false;
+  window.addEventListener('pagehide', reset);
+  link.addEventListener('click', event => {
+    reset();
+    if (!event.isTrusted || event.defaultPrevented || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+    const nonce = Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2,'0')).join('').toUpperCase();
+    const ref = 'AM09-' + nonce;
+    const message = 'สนใจสอบถามจากเว็บไซต์ รหัส ' + ref;
+    link.href = 'https://line.me/R/oaMessage/%40webuy/?' + encodeURIComponent(message);
+    setTimeout(reset, 1000);
+  });
+})();
+</script>
 </article></main>
 <footer><a href="/">← กลับหน้าแรก winnerit.in.th</a></footer>
 </body>
