@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/rc92-preview.mjs",
     "preview": "astro preview",
     "check-status": "node scripts/check-status.mjs",
     "seo:audit-content": "node scripts/audit-seo-content.mjs",
