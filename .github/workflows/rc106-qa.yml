@@ -1,0 +1,42 @@
+name: RC106 isolated guide preview
+on:
+  push:
+    branches: ['codex/rc106-qa-winner']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: abe88aa62413ebaa6b9e801c7b3454995b0c8ce6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: echo '6d72b5b45bcd772b7580b2d2411f2851f9a90049944fe985cd5679761ef0028e  src/pages/guides/ipad-keyboard-bundle.astro' | sha256sum --check
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Verify private HTTP preview
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFileSync,existsSync } from 'node:fs';
+          import { createServer } from 'node:http';
+          const dir = ['dist','dist'].find(d=>existsSync(d+'/guides/ipad-keyboard-bundle/index.html'));
+          assert(dir);
+          const route='/guides/ipad-keyboard-bundle/';
+          const html=readFileSync(dir+'/guides/ipad-keyboard-bundle/index.html');
+          const s=createServer((q,r)=>q.url===route?r.end(html):r.writeHead(404).end());
+          await new Promise(resolve=>s.listen(0,'127.0.0.1',resolve));
+          try{
+            const r=await fetch('http://127.0.0.1:'+s.address().port+route);
+            assert.equal(r.status,200);
+            const t=await r.text();
+            assert.equal(t.split('<h1').length,2);
+            for(const hint of ['<table','<details','<summary','rel="canonical"','https://winnerit.in.th'+route,'id="guide-line95"','id="plain102"','id="origin102"','AM09-','https://line.me/R/oaMessage/%40webuy/','https://line.me/R/ti/p/@webuy','navigator.globalPrivacyControl']) assert(t.includes(hint),hint);
+            console.log('PASS',route,'abe88aa62413ebaa6b9e801c7b3454995b0c8ce6');
+          }finally{s.close()}
+          JS
